@@ -1,0 +1,1 @@
+MS Word is a common format used during the transcription phase of a qualitative data analysis project. Below is code for a sample R script that can be used to easily transform the content of such files to a desirable format and then import them into an existing RQDA project.
