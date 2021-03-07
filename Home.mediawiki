@@ -1,0 +1,3 @@
+Welcome to the RQDAassist wiki!
+
+[[Add a transcript from MS Word|Sample code for writing Word transcript into an RQDA project]]
