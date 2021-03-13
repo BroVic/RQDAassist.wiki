@@ -12,25 +12,31 @@ invisible(
   )
 )
 
-if (!interactive() || .Platform$OS.type != "windows")
-  stop("Script only works for interactive sessions on Windows OS")
+local({
+  if (!interactive() || .Platform$OS.type != "windows")
+    stop("Script only works for interactive sessions on Windows OS")
+  
+  destdir <-
+    choose.dir(caption = "Choose a folder for saving text file transcripts")
+  
+  files <-
+    choose.files(caption = "Select original MS Word transcript(s)",
+                 filters = matrix(c(
+                   "Word documents (*.doc,*docx)", "*.doc;*.docx"
+                 ), ncol = 2))
+  
+  txtfiles <- read_transcript(destdir, files)
+  
+  tryCatch({
+    openProject(<My-Project.rqda>, updateGUI = FALSE)
+    filelist <- make_FileList(txtfiles)
+    write.FileList(FileList = filelist)
+  },
+  error = function(e) {
+    stop(e)
+  },
+  finally = closeProject())
+  
+})
 
-destdir <- choose.dir(caption = "Choose a folder for saving text file transcripts")
-
-files <-
-  choose.files(
-    caption = "Select original MS Word transcript(s)",
-    filters = matrix(c("Word documents (*.doc,*docx)", "*.doc;*.docx"), ncol = 2)
-  )
-
-txtfiles <- read_transcript(destdir, files)
-myproject <- "<My-Project.rqda>"
-
-tryCatch({
-  openProject(myproject, updateGUI = FALSE)
-  filelist <- make_FileList(txtfiles)
-  write.FileList(FileList = filelist)
-}, 
-error = function(e) { stop(e) },
-finally = closeProject())
 ```
