@@ -5,7 +5,7 @@ MS Word is a common format used during the transcription phase of a qualitative 
 ```r
 invisible(
   lapply(
-    c("RQDA", "RQDAassist"), 
+    c("RSQLite", "RQDAassist"), 
     library, 
     character.only = TRUE, 
     quietly = TRUE
@@ -18,24 +18,29 @@ local({
   
   destdir <-
     choose.dir(caption = "Choose a folder for saving text file transcripts")
+  if (is.na(destdir))
+    stop("Exiting script as no folder was selected", call. = FALSE)
+  
   
   files <-
     choose.files(caption = "Select original MS Word transcript(s)",
                  filters = matrix(c(
                    "Word documents (*.doc,*docx)", "*.doc;*.docx"
                  ), ncol = 2))
+  if (!length(files))
+    stop("Exiting script as no files were selected", call. = FALSE)
   
   txtfiles <- read_transcript(destdir, files)
   
   tryCatch({
-    openProject(<My-Project.rqda>, updateGUI = FALSE)
+    RQDA::openProject(rqdaPath(), updateGUI = FALSE)
     filelist <- make_FileList(txtfiles)
-    write.FileList(FileList = filelist)
+    RQDA::write.FileList(FileList = filelist)
   },
   error = function(e) {
     stop(e)
   },
-  finally = closeProject())
+  finally = RQDA::closeProject())
   
 })
 
