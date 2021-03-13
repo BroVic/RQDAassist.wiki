@@ -33,7 +33,7 @@ local({
   txtfiles <- read_transcript(destdir, files)
   
   tryCatch({
-    RQDA::openProject(rqdaPath(), updateGUI = FALSE)
+    RQDA::openProject("<My-Project.rqda>", updateGUI = FALSE)
     filelist <- make_FileList(txtfiles)
     RQDA::write.FileList(FileList = filelist)
   },
