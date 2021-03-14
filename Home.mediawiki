@@ -1,3 +1,6 @@
 Welcome to the '''RQDAassist''' wiki!
 
-* [[Importing MS Word Transcripts into RQDA (Windows)|Sample code for writing Word transcript into an RQDA project]]
+Here you will find some documentation on the project, and especially sample code for different tasks that can be carried out as listed:
+
+* [[Importing MS Word Transcripts into RQDA (Windows)|Writing DOCX transcripts into an RQDA project]]
+* [[Retrieve a table with codings (or other data)|Retrieving a table with codings]]
